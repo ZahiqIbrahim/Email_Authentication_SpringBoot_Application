@@ -1,0 +1,67 @@
+### Email Authentication API Test File
+
+ Variables
+@baseUrl = http://localhost:8080
+@email = test@example.com
+@password = password123
+
+Health Check
+GET {{baseUrl}}/api/auth/health
+
+ 1. User Signup
+POST {{baseUrl}}/api/auth/signup
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+2. Verify Email (Use the OTP from your email)
+POST {{baseUrl}}/api/auth/verify
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "otp": "123456"
+}
+
+3. User Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+4. Request Password Reset
+POST {{baseUrl}}/api/auth/request-password-reset
+Content-Type: application/json
+
+{
+  "email": "{{email}}"
+}
+
+5. Reset Password (Use the OTP from your email)
+POST {{baseUrl}}/api/auth/reset-password
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "token": "123456",
+  "newPassword": "newpassword456"
+}
+
+ 6. Delete Account (Replace JWT_TOKEN with your login token)
+DELETE {{baseUrl}}/api/auth/delete-account
+Authorization: Bearer YOUR_JWT_TOKEN_HERE
+
+ 7. Test Invalid Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "wrongpassword"
+}
